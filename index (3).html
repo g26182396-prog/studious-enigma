@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pradeep! 🫂😘 | December 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090616;
+      --glass-surface: rgba(255, 255, 255, 0.08);
+      --glass-surface-strong: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.24);
+      --rose: #ff6b9d;
+      --lavender: #c084fc;
+      --aqua: #67e8f9;
+      --champagne: #fde68a;
+      --text-main: #ffffff;
+      --text-muted: #e6e0f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.75;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* =========================================
+       BACKGROUND VIDEO + GLASSMORPHIC TRANSITIONS
+    ========================================= */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: linear-gradient(135deg, #160c2e, #2a1144, #0f1b38);
+    }
+
+    #bgVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      filter: saturate(1.2) contrast(1.06);
+      transition: opacity 0.8s ease;
+    }
+
+    .glass-ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 107, 157, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(103, 232, 249, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 82%, rgba(192, 132, 252, 0.28), transparent 50%);
+      background-size: 160% 160%;
+      animation: glassAurora 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .bg-video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 9, 32, 0.38) 0%,
+        rgba(22, 13, 46, 0.45) 50%,
+        rgba(11, 7, 26, 0.62) 100%
+      );
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes glassAurora {
+      0% {
+        background-position: 0% 0%;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        background-position: 100% 50%;
+        filter: hue-rotate(15deg);
+      }
+      100% {
+        background-position: 20% 100%;
+        filter: hue-rotate(-10deg);
+      }
+    }
+
+    /* Falling Flowers, Stars & Hearts Canvas */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3500;
+    }
+
+    /* =========================================
+       PHASE 1: CURTAIN OVERLAY
+    ========================================= */
+    #curtain-phase {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #curtain-phase.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      width: 51%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #4a0721 0px,
+        #751035 28px,
+        #2e0415 56px,
+        #600b2a 84px
+      );
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.82);
+      transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 2;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 3px solid var(--champagne);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 3px solid var(--champagne);
+    }
+
+    #curtain-phase.open .curtain-left {
+      transform: translateX(-105%);
+    }
+
+    #curtain-phase.open .curtain-right {
+      transform: translateX(105%);
+    }
+
+    .curtain-center-box {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 42px 30px;
+      max-width: 560px;
+      width: 90%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 30px;
+      backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #curtain-phase.open .curtain-center-box {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: rgba(255, 107, 157, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--champagne);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .curtain-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .curtain-title span {
+      color: var(--champagne);
+    }
+
+    .curtain-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .glass-btn {
+      padding: 15px 38px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #160c2e;
+      background: linear-gradient(135deg, var(--champagne), var(--rose), var(--lavender));
+      background-size: 200% auto;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.42);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.4s ease;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      background-position: right center;
+      box-shadow: 0 14px 40px rgba(255, 107, 157, 0.68);
+    }
+
+    /* =========================================
+       PHASE 2: PASSWORD GATE
+    ========================================= */
+    #password-phase {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 107, 157, 0.25), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(103, 232, 249, 0.22), transparent 50%),
+        #0b071a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+    }
+
+    #password-phase.unlocked {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .password-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(26px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 30px;
+      padding: 42px 32px;
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .password-card.shake {
+      animation: shake 0.45s ease;
+    }
+
+    .lock-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(103, 232, 249, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 28px rgba(103, 232, 249, 0.28);
+    }
+
+    .password-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--champagne), var(--rose), var(--aqua));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .password-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 26px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 15px 48px 15px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .password-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .password-input:focus {
+      border-color: var(--aqua);
+      box-shadow: 0 0 22px rgba(103, 232, 249, 0.32);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .error-msg {
+      min-height: 24px;
+      font-size: 0.88rem;
+      color: #ff8fa3;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #140a29;
+      background: linear-gradient(135deg, var(--aqua), var(--lavender), var(--rose));
+      background-size: 200% auto;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(103, 232, 249, 0.35);
+      transition: transform 0.25s, box-shadow 0.25s, background-position 0.4s;
+    }
+
+    .unlock-btn:hover {
+      transform: translateY(-2px);
+      background-position: right center;
+      box-shadow: 0 14px 36px rgba(255, 107, 157, 0.45);
+    }
+
+    /* =========================================
+       NAVIGATION & FLOATING CONTROLS (GLASSMORPHIC)
+    ========================================= */
+    .top-nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 50px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 94%;
+    }
+
+    .top-nav a {
+      color: #f3effc;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 22px;
+      transition: 0.3s ease;
+    }
+
+    .top-nav a:hover {
+      color: #160c2e;
+      background: linear-gradient(135deg, var(--champagne), var(--rose));
+    }
+
+    .floating-controls {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .control-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      color: var(--champagne);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: 0.3s ease;
+    }
+
+    .control-pill:hover {
+      transform: scale(1.06);
+      border-color: var(--rose);
+    }
+
+    .eq-bars {
+      display: flex;
+      gap: 3px;
+      height: 15px;
+      align-items: flex-end;
+    }
+
+    .eq-bar {
+      width: 3px;
+      background: var(--aqua);
+      border-radius: 2px;
+      animation: eq 0.75s infinite ease-in-out alternate;
+    }
+
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .paused .eq-bar { animation: none; height: 4px !important; }
+
+    /* =========================================
+       PHASE 3: MAIN GLASSMORPHIC SECTIONS
+    ========================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 115px 20px 80px;
+      position: relative;
+    }
+
+    .hero-glass-box {
+      max-width: 860px;
+      padding: 48px 34px;
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .hero-glass-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 75px rgba(255, 107, 157, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .date-pill {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 50px;
+      background: rgba(255, 107, 157, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: var(--champagne);
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 1.8px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 5.1rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .gradient-name {
+      background: linear-gradient(90deg, var(--champagne), var(--rose), var(--aqua), var(--lavender), var(--champagne));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 5s linear infinite;
+    }
+
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 34px;
+      font-size: 1.14rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .scroll-down {
+      display: inline-block;
+      padding: 13px 30px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(103, 232, 249, 0.55);
+      color: var(--aqua);
+      text-decoration: none;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .scroll-down:hover {
+      background: var(--aqua);
+      color: #120826;
+      box-shadow: 0 0 24px rgba(103, 232, 249, 0.55);
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 85px 20px;
+    }
+
+    .chapter-badge {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 12px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--aqua);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff, var(--champagne), var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 50px;
+    }
+
+    /* Portion 1: Glassmorphic Bond Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.35s, background 0.35s, box-shadow 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 45%);
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: var(--glass-surface-strong);
+      border-color: var(--champagne);
+      box-shadow: 0 22px 48px rgba(255, 107, 157, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .glass-card h3 {
+      font-size: 1.28rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .glass-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .card-highlight {
+      color: var(--champagne);
+      font-weight: 600;
+      display: block;
+      margin-top: 12px;
+    }
+
+    /* Gaming Peace Treaty Glass Banner */
+    .treaty-box {
+      margin-top: 48px;
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.18), rgba(103, 232, 249, 0.15));
+      backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .treaty-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--aqua);
+    }
+
+    .treaty-box h3 {
+      font-size: 1.6rem;
+      color: var(--aqua);
+      margin-bottom: 12px;
+    }
+
+    /* Portion 2: Journey Timeline */
+    .timeline {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-left: 32px;
+      border-left: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 24px 28px;
+      backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.35s ease, background 0.35s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(6px);
+      background: var(--glass-surface-strong);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -41px;
+      top: 28px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--champagne), var(--rose));
+      border: 3px solid #160c2e;
+      box-shadow: 0 0 16px var(--rose);
+    }
+
+    .timeline-phase {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--aqua);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Portion 3: Quotes */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .quote-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-left: 4px solid var(--rose);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: 0.35s ease;
+    }
+
+    .quote-card:nth-child(even) {
+      border-left-color: var(--aqua);
+    }
+
+    .quote-card:hover {
+      background: var(--glass-surface-strong);
+      transform: translateY(-5px) translateX(4px);
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .quote-tag {
+      font-size: 0.8rem;
+      color: var(--champagne);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+    }
+
+    /* Portion 4: 10-Photo Memory Gallery (NO TEXT WORDS BELOW PHOTOS) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .photo-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px) saturate(165%);
+      border-radius: 22px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(255, 107, 157, 0.35);
+      border-color: var(--champagne);
+    }
+
+    .photo-wrapper {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+      display: block;
+    }
+
+    .photo-card:hover .photo-wrapper img {
+      transform: scale(1.09);
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(20, 12, 42, 0.65);
+      backdrop-filter: blur(10px);
+      color: var(--champagne);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .photo-love-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      font-size: 1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 5, 22, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 4000;
+      padding: 20px;
+      backdrop-filter: blur(18px);
+    }
+
+    .lightbox.active {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      max-width: 95vw;
+    }
+
+    .lightbox img {
+      max-width: 82vw;
+      max-height: 75vh;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 20px 55px rgba(255, 107, 157, 0.3);
+    }
+
+    .lightbox-nav {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-nav:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      color: var(--champagne);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 22px;
+      right: 32px;
+      font-size: 2.5rem;
+      color: #fff;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Portion 5: Grand Finale */
+    .wishes-banner {
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.22), rgba(192, 132, 252, 0.2), rgba(103, 232, 249, 0.18));
+      backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 34px;
+      padding: 54px 32px;
+      text-align: center;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .wishes-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      background: linear-gradient(90deg, var(--champagne), #ffffff, var(--rose));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .finale-heartfelt {
+      max-width: 780px;
+      margin: 0 auto 24px;
+      font-size: 1.08rem;
+      color: #f4f0ff;
+    }
+
+    .special-dedication-box {
+      max-width: 740px;
+      margin: 26px auto 32px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .uyire-line {
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
+      font-weight: 700;
+      color: var(--champagne);
+      margin-bottom: 12px;
+    }
+
+    .nanba-line {
+      font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.65;
+    }
+
+    .celebrate-btn {
+      padding: 15px 38px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--rose), var(--lavender), var(--champagne));
+      background-size: 200% auto;
+      color: #160c2e;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 107, 157, 0.45);
+      transition: 0.35s;
+    }
+
+    .celebrate-btn:hover {
+      transform: scale(1.07);
+      background-position: right center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px 85px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(42px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-45px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @keyframes shine {
+      to { background-position: 300% center; }
+    }
+
+    @keyframes eq {
+      0% { height: 4px; }
+      100% { height: 15px; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+
+    @media (max-width: 600px) {
+      .top-nav {
+        display: none;
+      }
+      .lightbox img {
+        max-width: 75vw;
+      }
+      .lightbox-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+      .hero-glass-box {
+        padding: 34px 20px;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Background Video + Glassmorphic Transition Layers -->
+  <div class="bg-video-wrap">
+    <video id="bgVideo" autoplay muted loop playsinline>
+      <source src="bg-video.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="glass-ambient-layer"></div>
+  <div class="bg-video-overlay"></div>
+
+  <!-- Falling Flowers, Stars & Hearts Canvas -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ===================================================
+       PHASE 1: CURTAIN ENTRANCE
+  ==================================================== -->
+  <div id="curtain-phase">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div class="curtain-center-box">
+      <div class="phase-tag">Phase 01 • December 2 Celebration 🫂✨</div>
+      <h1 class="curtain-title">A Special Surprise for <span>Pradeep</span> 🥰</h1>
+      <p class="curtain-desc">
+        Step behind the curtains to unlock a birthday tribute crafted with pure love,
+        unforgettable college memories, and heartfelt wishes 💖🌸
+      </p>
+      <button class="glass-btn" onclick="openCurtains()">Open the Curtains 🎭✨</button>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       PHASE 2: SECRET PASSWORD GATE
+  ==================================================== -->
+  <div id="password-phase">
+    <div class="password-card" id="passwordCard">
+      <div class="lock-icon">🔐💖</div>
+      <div class="phase-tag" style="margin-bottom: 12px;">Phase 02 • Private Access 🫶</div>
+      <h2>Enter Secret Password</h2>
+      <p>
+        This birthday celebration is reserved exclusively for Pradeep 🥰.
+        Enter the password below to start the music, background video, and memories 💫.
+      </p>
+
+      <div class="input-group">
+        <input
+          type="password"
+          id="passwordInput"
+          class="password-input"
+          placeholder="Enter password..."
+          autocomplete="off"
+        />
+        <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()" title="Show/Hide Password">
+          👁️
+        </button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button class="unlock-btn" onclick="verifyPassword()">Unlock & Enter Celebration 🎉🫂</button>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       PHASE 3: MAIN BIRTHDAY EXPERIENCE
+  ==================================================== -->
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <a href="#hero">Home 💖</a>
+    <a href="#bond">Our Bond 🫂</a>
+    <a href="#timeline">Journey ✨</a>
+    <a href="#quotes">Quotes 🥹</a>
+    <a href="#gallery">10 Photos 📸</a>
+    <a href="#finale">Wishes 😘</a>
+  </nav>
+
+  <!-- Floating Media Controls -->
+  <div class="floating-controls">
+    <div class="control-pill" id="bgVideoBtn" onclick="toggleBgVideo()">
+      <span id="bgVideoText">🎥 Bg Video: On</span>
+    </div>
+    <div class="control-pill paused" id="musicBtn" onclick="toggleMusic()">
+      <div class="eq-bars">
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+        <div class="eq-bar"></div>
+      </div>
+      <span id="musicText">Music: Off</span>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero" id="hero">
+    <div class="hero-glass-box">
+      <div class="date-pill">🎂 DECEMBER 2 • BIRTHDAY EDITION 💖🫂</div>
+      <h1>Happy Birthday<br><span class="gradient-name">Pradeep! 😘❤️</span></h1>
+      <p class="hero-sub">
+        It has been just over a year since we first crossed paths in college, yet the loyalty,
+        laughter, and brotherhood we built already feel like a lifetime treasure 🥰🫶✨
+      </p>
+      <div class="hero-actions">
+        <a href="#bond" class="scroll-down">Explore the Portions ↓ 💫</a>
+        <button class="glass-btn" onclick="launchCelebrationShower(120)">Celebrate Now 🌸⭐❤️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Portion 1: Bond & Loyalty -->
+  <section id="bond">
+    <span class="chapter-badge">Portion 01 • Brotherhood 🫂❤️</span>
+    <h2 class="section-title reveal">Why You Are One of a Kind 👑🥰</h2>
+    <p class="section-subtitle reveal">
+      Meeting you in college turned ordinary days into unforgettable stories. Here is to everything that makes our friendship unbreakable 💖✨
+    </p>
+
+    <div class="cards-grid">
+      <div class="glass-card reveal">
+        <span class="card-icon">🛡️🫂</span>
+        <h3>Unwavering Loyalty</h3>
+        <p>
+          In a world full of temporary crowds, finding someone who stands by you with honesty and respect is rare.
+          <span class="card-highlight">From day one, you have always been the most loyal friend I could ask for ❤️🫶</span>
+        </p>
+      </div>
+
+      <div class="glass-card reveal">
+        <span class="card-icon">⏳💖</span>
+        <h3>1+ Year, Zero Fade</h3>
+        <p>
+          It may have been just over a year since we met in college, yet it feels like we have been brothers for years.
+          <span class="card-highlight">Seasons will change and college will end someday, but our bond will never fade 🥹✨</span>
+        </p>
+      </div>
+
+      <div class="glass-card reveal">
+        <span class="card-icon">🚀🌟</span>
+        <h3>Success & Joy Ahead</h3>
+        <p>
+          You deserve every milestone, breakthrough, and smile waiting for you in the future. Keep chasing your biggest ambitions.
+          <span class="card-highlight">May you climb to great heights and enjoy every single moment of life! 🌸💫</span>
+        </p>
+      </div>
+
+      <div class="glass-card reveal">
+        <span class="card-icon">💍😘</span>
+        <h3>Your Dream Love Story</h3>
+        <p>
+          More than anything, I genuinely wish for your heart’s dearest dream to come true in the sweetest possible way.
+          <span class="card-highlight">May you marry the girl of your dreams and live a joyful life together forever! 🥰💕</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Gaming Peace Treaty -->
+    <div class="treaty-box reveal">
+      <h3>🎮 Official Gaming Peace Treaty 🤝🫂</h3>
+      <p style="color: #f3effc; max-width: 760px; margin: 0 auto;">
+        We have definitely argued over plenty of <strong>silly reasons while gaming together</strong>,
+        from missed calls to chaotic matches. So on your birthday, let us sign a permanent peace treaty:
+        <strong>no more silly fights during games from today onward!</strong> Win or lose, we play for fun,
+        good vibes, and legendary memories 💖🎮✨
+      </p>
+    </div>
+  </section>
+
+  <!-- Portion 2: Friendship Journey Timeline -->
+  <section id="timeline">
+    <span class="chapter-badge">Portion 02 • The Journey 🌸✨</span>
+    <h2 class="section-title reveal">Our Friendship Phases 🗓️🫶</h2>
+    <p class="section-subtitle reveal">
+      Every great friendship grows step by step. Here is how a simple college introduction became a lifelong bond 🫂❤️
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-phase">Phase A • The Beginning 🌱✨</div>
+        <h4>First Day in College 🎓</h4>
+        <p>
+          We started off as two strangers sharing the same campus, unaware that a quick conversation would spark one of the strongest friendships of college life 💖
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-phase">Phase B • Building Trust 🛡️🫂</div>
+        <h4>Standing Through Everything 🥰</h4>
+        <p>
+          Through classes, random hangouts, shared jokes, and tough days, you proved time and again that genuine loyalty always speaks louder than words ❤️
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-phase">Phase C • Gaming & Chaos 🎮😂</div>
+        <h4>Late-Night Matches & Funny Arguments 💫</h4>
+        <p>
+          Hours spent teaming up in games, teasing each other over the tiniest mistakes, and laughing right after—every moment made our friendship stronger 🫶
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-phase">Phase D • Forever Forward 🌟💖</div>
+        <h4>Beyond College & Into the Future 😘</h4>
+        <p>
+          Over one year down and a whole lifetime to go. Wherever career, dreams, and life take us, you will always have a true friend cheering for you 🫂💕
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portion 3: Friendship Quotes -->
+  <section id="quotes">
+    <span class="chapter-badge">Portion 03 • Words of Love & Friendship 💬💖</span>
+    <h2 class="section-title reveal">Quotes Dedicated to You 🥹✨</h2>
+    <p class="section-subtitle reveal">
+      Timeless words that perfectly describe loyalty, trust, and a friendship built to last 🫂🫶
+    </p>
+
+    <div class="quotes-grid">
+      <div class="quote-card reveal-left">
+        <p class="quote-text">
+          "True friendship is never measured by the years on a calendar; it is measured by the loyalty shown when it matters most."
+        </p>
+        <span class="quote-tag">Loyalty • Pure Trust 🛡️❤️</span>
+      </div>
+
+      <div class="quote-card reveal-left">
+        <p class="quote-text">
+          "A genuine friend walks into your life quietly, turns ordinary college days into golden memories, and stays forever."
+        </p>
+        <span class="quote-tag">College Days • Brotherhood 🫂✨</span>
+      </div>
+
+      <div class="quote-card reveal-left">
+        <p class="quote-text">
+          "We may argue over silly things in games, laugh for hours over nothing, and still have each other's backs through everything."
+        </p>
+        <span class="quote-tag">Gaming Partners • Fun 🎮💖</span>
+      </div>
+
+      <div class="quote-card reveal-left">
+        <p class="quote-text">
+          "Distance and time can test many things, but a bond built on respect and honesty never fades away."
+        </p>
+        <span class="quote-tag">Timeless • Unbreakable 🫶💫</span>
+      </div>
+
+      <div class="quote-card reveal-left">
+        <p class="quote-text">
+          "Here is to wishing you fearless dreams, endless happiness, and a life surrounded by people who love you truly."
+        </p>
+        <span class="quote-tag">Future Wishes • Success 🌟🥰</span>
+      </div>
+
+      <div class="quote-card reveal-left">
+        <p class="quote-text">
+          "Some friendships are chapter-long; ours is written for the entire book of life. Happy Birthday, Pradeep!"
+        </p>
+        <span class="quote-tag">December 2 • Birthday Note 🎂😘</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portion 4: 10-Photo Memory Gallery (No Text Below Photos) -->
+  <section id="gallery">
+    <span class="chapter-badge">Portion 04 • Photo Vault 📸💖</span>
+    <h2 class="section-title reveal">10 Golden Memories 🥰🫂</h2>
+    <p class="section-subtitle reveal">
+      Click any photo to open the full-screen glass viewer and browse through all 10 moments ✨🫶
+    </p>
+
+    <div class="gallery-grid">
+      <div class="photo-card reveal" onclick="openLightbox(0)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">01</span>
+          <span class="photo-love-badge">🫂</span>
+          <img src="photo1.jpg" alt="Memory 1" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo1.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(1)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">02</span>
+          <span class="photo-love-badge">❤️</span>
+          <img src="photo2.jpg" alt="Memory 2" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo2.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(2)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">03</span>
+          <span class="photo-love-badge">😘</span>
+          <img src="photo3.jpg" alt="Memory 3" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo3.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(3)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">04</span>
+          <span class="photo-love-badge">💖</span>
+          <img src="photo4.jpg" alt="Memory 4" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo4.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(4)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">05</span>
+          <span class="photo-love-badge">🥰</span>
+          <img src="photo5.jpg" alt="Memory 5" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo5.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(5)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">06</span>
+          <span class="photo-love-badge">🫶</span>
+          <img src="photo6.jpg" alt="Memory 6" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo6.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(6)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">07</span>
+          <span class="photo-love-badge">🥹</span>
+          <img src="photo7.jpg" alt="Memory 7" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo7.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(7)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">08</span>
+          <span class="photo-love-badge">✨</span>
+          <img src="photo8.jpg" alt="Memory 8" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo8.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(8)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">09</span>
+          <span class="photo-love-badge">🌸</span>
+          <img src="photo9.jpg" alt="Memory 9" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo9.jpg'">
+        </div>
+      </div>
+
+      <div class="photo-card reveal" onclick="openLightbox(9)">
+        <div class="photo-wrapper">
+          <span class="photo-badge">10</span>
+          <span class="photo-love-badge">💕</span>
+          <img src="photo10.jpg" alt="Memory 10" onerror="this.src='https://placehold.co/450x450/1b1236/fde68a?text=photo10.jpg'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portion 5: Grand Finale -->
+  <section id="finale">
+    <span class="chapter-badge">Portion 05 • Forever Yours 🫂❤️</span>
+    <div class="wishes-banner reveal">
+      <h2>Happy Birthday Once Again, Pradeep! 🥳👑</h2>
+      <p class="finale-heartfelt">
+        December 2 is a celebration of the most loyal, caring, and irreplaceable friend in my life.
+        May your future overflow with grand success, peaceful gaming nights without silly fights,
+        endless laughter, and a fairytale marriage with the girl of your dreams 🥰💍✨
+      </p>
+
+      <div class="special-dedication-box">
+        <div class="uyire-line">Happy Birthday uyire 🫂😘 love you da</div>
+        <div class="nanba-line">Ithe maari na thittunalum kova pattalum maarama iru da nanba 🫂❤️</div>
+      </div>
+
+      <button class="celebrate-btn" onclick="launchCelebrationShower(180)">
+        Shower Flowers, Stars & Hearts! 🌸⭐❤️
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    Crafted with ❤️, Loyalty & Pure Love for <strong>Pradeep</strong> • December 2 Birthday Edition 🫂😘
+  </footer>
+
+  <!-- Lightbox Modal for 10 Photos -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav" onclick="changePhoto(-1, event)" title="Previous Photo">&#10094;</button>
+      <img id="lightbox-img" src="" alt="Zoomed Memory">
+      <button class="lightbox-nav" onclick="changePhoto(1, event)" title="Next Photo">&#10095;</button>
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    const CORRECT_PASSWORD = "pradeep333s";
+    const bgMusic = document.getElementById("bgMusic");
+    const bgVideo = document.getElementById("bgVideo");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicText = document.getElementById("musicText");
+    const bgVideoText = document.getElementById("bgVideoText");
+    const passwordInput = document.getElementById("passwordInput");
+    const passwordCard = document.getElementById("passwordCard");
+    const errorMsg = document.getElementById("errorMsg");
+
+    let isMusicPlaying = false;
+    let isBgVideoPlaying = true;
+    let currentPhotoIndex = 0;
+    let finaleTriggered = false;
+
+    /* =========================================
+       PHASE 1 -> PHASE 2: OPEN CURTAINS
+    ========================================= */
+    function openCurtains() {
+      const curtainPhase = document.getElementById("curtain-phase");
+      curtainPhase.classList.add("open");
+
+      setTimeout(() => {
+        curtainPhase.classList.add("done");
+        passwordInput.focus();
+      }, 1350);
+    }
+
+    /* =========================================
+       PHASE 2 -> PHASE 3: PASSWORD CHECK
+    ========================================= */
+    function togglePasswordVisibility() {
+      passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+    }
+
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        verifyPassword();
+      }
+    });
+
+    function verifyPassword() {
+      const entered = passwordInput.value.trim();
+
+      if (entered === CORRECT_PASSWORD) {
+        errorMsg.innerText = "";
+        document.getElementById("password-phase").classList.add("unlocked");
+        document.body.classList.remove("locked");
+
+        // Play Background Video
+        bgVideo.play().catch(() => {});
+
+        // Play Background Music
+        bgMusic.volume = 0.65;
+        bgMusic.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+        }).catch(() => {
+          isMusicPlaying = false;
+          updateMusicUI();
+        });
+
+        // Shower Flowers, Stars & Hearts on entry
+        launchCelebrationShower(140);
+      } else {
+        errorMsg.innerText = "Incorrect password. Please try again!";
+        passwordCard.classList.remove("shake");
+        void passwordCard.offsetWidth;
+        passwordCard.classList.add("shake");
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    }
+
+    /* =========================================
+       MUSIC & BACKGROUND VIDEO CONTROLS
+    ========================================= */
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+      } else {
+        bgMusic.play().catch(() => {});
+        isMusicPlaying = true;
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      if (isMusicPlaying) {
+        musicBtn.classList.remove("paused");
+        musicText.innerText = "Music: On";
+      } else {
+        musicBtn.classList.add("paused");
+        musicText.innerText = "Music: Off";
+      }
+    }
+
+    function toggleBgVideo() {
+      if (isBgVideoPlaying) {
+        bgVideo.pause();
+        bgVideo.style.opacity = "0";
+        isBgVideoPlaying = false;
+        bgVideoText.innerText = "🎥 Bg Video: Off";
+      } else {
+        bgVideo.play().catch(() => {});
+        bgVideo.style.opacity = "0.55";
+        isBgVideoPlaying = true;
+        bgVideoText.innerText = "🎥 Bg Video: On";
+      }
+    }
+
+    /* =========================================
+       SCROLL REVEAL & FINALE SHOWER TRIGGER
+    ========================================= */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+
+          // Automatically shower flowers, stars & hearts when reaching the finale
+          if (entry.target.closest("#finale") && !finaleTriggered) {
+            finaleTriggered = true;
+            launchCelebrationShower(200);
+          }
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal, .reveal-left").forEach((el) => observer.observe(el));
+
+    /* =========================================
+       10-PHOTO GALLERY LIGHTBOX
+    ========================================= */
+    const photoCards = Array.from(document.querySelectorAll(".photo-card"));
+
+    function openLightbox(index) {
+      currentPhotoIndex = index;
+      updateLightboxContent();
+      document.getElementById("lightbox").classList.add("active");
+    }
+
+    function updateLightboxContent() {
+      const card = photoCards[currentPhotoIndex];
+      const img = card.querySelector("img").src;
+      const loveEmoji = card.querySelector(".photo-love-badge").innerText;
+      document.getElementById("lightbox-img").src = img;
+      document.getElementById("lightbox-caption").innerText = `${currentPhotoIndex + 1} / ${photoCards.length} ${loveEmoji}`;
+    }
+
+    function changePhoto(direction, e) {
+      if (e) e.stopPropagation();
+      currentPhotoIndex = (currentPhotoIndex + direction + photoCards.length) % photoCards.length;
+      updateLightboxContent();
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox" || e.target.className === "lightbox-close") {
+        document.getElementById("lightbox").classList.remove("active");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("active")) return;
+      if (e.key === "Escape") lb.classList.remove("active");
+      if (e.key === "ArrowRight") changePhoto(1);
+      if (e.key === "ArrowLeft") changePhoto(-1);
+    });
+
+    /* =========================================
+       FALLING FLOWERS, STARS & HEARTS ENGINE
+    ========================================= */
+    const canvas = document.getElementById("celebration-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    let fallingItems = [];
+    const symbols = ["🌸", "🌺", "🌷", "🌹", "⭐", "✨", "🌟", "❤️", "💖", "🩷", "🫂"];
+
+    function launchCelebrationShower(count = 150) {
+      for (let i = 0; i < count; i++) {
+        fallingItems.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height - 20,
+          symbol: symbols[Math.floor(Math.random() * symbols.length)],
+          size: Math.random() * 18 + 18,
+          speedY: Math.random() * 2.8 + 1.6,
+          speedX: (Math.random() - 0.5) * 1.8,
+          swayAngle: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.04 + 0.015,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 2.5,
+          alpha: Math.random() * 0.35 + 0.65
+        });
+      }
+    }
+
+    function animateFallingItems() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = fallingItems.length - 1; i >= 0; i--) {
+        const p = fallingItems[i];
+        p.swayAngle += p.swaySpeed;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.swayAngle) * 0.9;
+        p.rotation += p.rotSpeed;
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.font = `${p.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.symbol, 0, 0);
+        ctx.restore();
+
+        if (p.y > canvas.height + 50) {
+          fallingItems.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateFallingItems);
+    }
+    animateFallingItems();
+  </script>
+</body>
+</html>
